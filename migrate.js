@@ -1,0 +1,2 @@
+'use strict'; const {Client}=require('pg');const fs=require('node:fs/promises');(async()=>{if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');const db=new Client({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='true'?{rejectUnauthorized:true}:undefined});await db.connect();try{await db.query(await fs.readFile('schema.sql','utf8'));await db.query(await fs.readFile('challenges.sql','utf8'));console.log('Schema applied.')}finally{await db.end()}})().catch(e=>{console.error(e.message);process.exit(1)});
+
